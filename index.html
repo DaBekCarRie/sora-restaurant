@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SORA — A sanctuary of Japanese fine dining above the city. Omakase & kaiseki experiences crafted with precision and soul.">
+  <title>SORA 空 — Japanese Fine Dining</title>
+
+  <!-- Preload hero image -->
+  <link rel="preload" as="image" href="img/hero-interior.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400;1,500&family=Noto+Serif+JP:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"  aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ─── Loader ─────────────────────────────────────────── -->
+  <div id="loader" aria-hidden="true">
+    <span class="loader-kanji">空</span>
+    <span class="loader-sub">Sora Restaurant</span>
+  </div>
+
+  <!-- ─── Navigation ──────────────────────────────────────── -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="SORA — Home">
+      <span class="nav-logo-en">SORA</span>
+      <span class="nav-logo-jp">空</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#cuisine">Cuisine</a></li>
+      <li><a href="#chef">Chef</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#reservation" class="nav-reserve">Reserve</a></li>
+    </ul>
+
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav-mobile" aria-hidden="true">
+    <a href="#story">Story</a>
+    <a href="#cuisine">Cuisine</a>
+    <a href="#chef">Chef</a>
+    <a href="#experience">Experience</a>
+    <a href="#reservation">Reserve</a>
+  </div>
+
+  <main>
+
+    <!-- ─── Hero ─────────────────────────────────────────── -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img src="img/hero-interior.webp" alt="SORA dining room at night" fetchpriority="high" width="1920" height="1080">
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <span class="hero-kanji" aria-hidden="true">空</span>
+        <h1 class="hero-title" aria-label="SORA">
+          <span class="char">S</span><span class="char">O</span><span class="char">R</span><span class="char">A</span>
+        </h1>
+        <p class="hero-tagline">Where Sky Meets Stone</p>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ─── Story ────────────────────────────────────────── -->
+    <section class="story" id="story">
+      <div class="story-inner">
+
+        <div class="story-text">
+          <p class="section-label">Our Story</p>
+
+          <h2 class="section-heading">
+            <span class="line"><span class="word">A Sanctuary</span></span>
+            <span class="line"><span class="word">Above the City</span></span>
+          </h2>
+
+          <div class="gold-rule"></div>
+
+          <div class="section-body">
+            <p>Perched high above Tokyo's glittering skyline, SORA was born from a singular obsession: to strip Japanese fine dining down to its most essential truth. No theatre. No excess. Only the precise moment when ingredient, technique, and intent become one.</p>
+            <p>Every course in our omakase journey is a conversation between seasons and memory — hand-selected from the finest markets at dawn, given form by chefs who trained for decades in silence before they were permitted to speak through their craft.</p>
+          </div>
+
+          <div class="story-stats">
+            <div class="stat-item">
+              <span class="stat-num" data-count="12" data-suffix="">12</span>
+              <span class="stat-label">Courses</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="18" data-suffix="">18</span>
+              <span class="stat-label">Seats Only</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="3" data-suffix=" ★">3 ★</span>
+              <span class="stat-label">Michelin Stars</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-image">
+          <img src="img/exterior-entrance.webp" alt="SORA restaurant entrance" loading="lazy" width="800" height="1000">
+        </div>
+
+      </div>
+
+      <!-- Decorative SVG -->
+      <svg class="deco-svg" style="bottom:0;right:0;width:300px;height:200px" aria-hidden="true">
+        <path class="deco-path" d="M300,0 Q200,100 0,200"/>
+        <path class="deco-path" d="M300,40 Q180,120 0,200" style="stroke:rgba(201,169,110,0.1)"/>
+      </svg>
+    </section>
+
+    <!-- ─── Cuisine ───────────────────────────────────────── -->
+    <section class="cuisine-wrap" id="cuisine">
+      <div class="cuisine-intro">
+        <div>
+          <p class="section-label">The Menu</p>
+          <h2 class="section-heading">
+            <span class="line"><span class="word">Omakase</span></span>
+            <span class="line"><span class="word">Cuisine</span></span>
+          </h2>
+        </div>
+        <div class="cuisine-hint">
+          <span>Scroll to explore</span>
+          <div class="cuisine-hint-arrow"></div>
+        </div>
+      </div>
+
+      <div class="cuisine-pin">
+        <div class="cuisine-track-outer">
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-sashimi.webp" alt="Salmon sashimi" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">01</p>
+              <h3 class="cuisine-card-name">Sashimi<br>刺身</h3>
+              <p class="cuisine-card-desc">Day-boat salmon, yuzu kosho, crystallised sea salt</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-wagyu.webp" alt="A5 Wagyu beef" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">02</p>
+              <h3 class="cuisine-card-name">Wagyu A5<br>和牛</h3>
+              <p class="cuisine-card-desc">Kagoshima A5, black truffle, charred leek purée</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-sushi.webp" alt="Nigiri sushi selection" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">03</p>
+              <h3 class="cuisine-card-name">Nigiri<br>握り寿司</h3>
+              <p class="cuisine-card-desc">Eight-piece sequence: tuna, buri, uni, abalone</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-dessert.webp" alt="Japanese seasonal dessert" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">04</p>
+              <h3 class="cuisine-card-name">Dessert<br>甘味</h3>
+              <p class="cuisine-card-desc">Matcha snow, sesame praline, white chocolate sphere</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-crab.webp" alt="King crab" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">05</p>
+              <h3 class="cuisine-card-name">King Crab<br>蟹</h3>
+              <p class="cuisine-card-desc">Hokkaido king crab, avocado purée, yuzu beurre blanc</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-uni-don.webp" alt="Uni don sea urchin rice bowl" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">06</p>
+              <h3 class="cuisine-card-name">Uni Don<br>雲丹丼</h3>
+              <p class="cuisine-card-desc">Bafun uni, ikura, shiso, aged shari rice</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-black-cod.webp" alt="Miso black cod" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">07</p>
+              <h3 class="cuisine-card-name">Black Cod<br>銀鱈</h3>
+              <p class="cuisine-card-desc">72-hour miso-marinated sablefish, pickled lotus root</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-scallop.webp" alt="Scallop carpaccio" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">08</p>
+              <h3 class="cuisine-card-name">Scallop<br>帆立貝</h3>
+              <p class="cuisine-card-desc">Hokkaido scallop carpaccio, ikura, ponzu gel, edible flowers</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-lobster.webp" alt="Japanese spiny lobster" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">09</p>
+              <h3 class="cuisine-card-name">Lobster<br>伊勢海老</h3>
+              <p class="cuisine-card-desc">Ise ebi, shichimi butter, sudachi, maple leaf garnish</p>
+            </div>
+          </article>
+
+          <article class="cuisine-card">
+            <div class="cuisine-card-img">
+              <img src="img/dish-matcha.webp" alt="Matcha opera cake" loading="lazy" width="340" height="460">
+            </div>
+            <div class="cuisine-card-overlay"></div>
+            <div class="cuisine-card-info">
+              <p class="cuisine-card-num">10</p>
+              <h3 class="cuisine-card-name">Matcha Opera<br>抹茶</h3>
+              <p class="cuisine-card-desc">Ceremonial grade matcha, azuki, kinako ice cream</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Chef ──────────────────────────────────────────── -->
+    <section class="chef" id="chef">
+
+      <div class="chef-bg-wrap">
+        <div class="chef-bg-img">
+          <img src="img/chef-omakase.webp" alt="Chef at the omakase counter" loading="lazy" width="1920" height="1080">
+          <div class="chef-bg-overlay"></div>
+        </div>
+      </div>
+
+      <div class="chef-inner">
+
+        <div class="chef-portrait-card">
+          <img src="img/chef-portrait.webp" alt="Executive Chef Kenji Yamamoto" loading="lazy" width="600" height="460">
+          <div class="chef-portrait-meta">
+            <p class="chef-name">Kenji Yamamoto</p>
+            <p class="chef-title-label">Executive Chef · Head of Omakase</p>
+          </div>
+        </div>
+
+        <div class="chef-bio">
+          <p class="section-label">The Chef</p>
+          <h2 class="section-heading">
+            <span class="line"><span class="word">Precision</span></span>
+            <span class="line"><span class="word">is Devotion</span></span>
+          </h2>
+
+          <blockquote class="chef-quote">
+            "I don't cook to impress. I cook to disappear — until only the ingredient remains."
+          </blockquote>
+
+          <div class="section-body">
+            <p>Chef Yamamoto apprenticed for seven years under the legendary Jiro Ono before spending a decade refining the art of kaiseki in Kyoto. He returned to Tokyo with a singular vision: to create omakase experiences where restraint is the boldest statement.</p>
+          </div>
+
+          <div class="chef-crafting-inset">
+            <img src="img/chef-crafting.webp" alt="Chef crafting nigiri" loading="lazy" width="800" height="220">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── Experience ────────────────────────────────────── -->
+    <section class="experience" id="experience">
+      <div class="experience-header">
+        <p class="section-label">The Space</p>
+        <h2 class="section-heading">
+          <span class="line"><span class="word">An Atmosphere</span></span>
+          <span class="line"><span class="word">Unlike Any Other</span></span>
+        </h2>
+      </div>
+
+      <div class="exp-row">
+        <div class="exp-photo">
+          <div class="exp-photo-inner">
+            <img src="img/interior-dining.webp" alt="Main dining room at night" loading="lazy" width="1200" height="800">
+          </div>
+        </div>
+        <div class="exp-text">
+          <p class="exp-jp-char" aria-hidden="true">間</p>
+          <h3 class="section-heading exp-sub-heading">
+            <span class="line"><span class="word">The Main Room</span></span>
+          </h3>
+          <div class="gold-rule"></div>
+          <p class="section-body">Sixteen seats arranged along floor-to-ceiling windows. Each table frames a different slice of the Tokyo skyline, transforming the city into a living painting that shifts with every course.</p>
+        </div>
+      </div>
+
+      <div class="exp-row reverse">
+        <div class="exp-photo">
+          <div class="exp-photo-inner">
+            <img src="img/interior-private.webp" alt="Private dining room" loading="lazy" width="1200" height="800">
+          </div>
+        </div>
+        <div class="exp-text">
+          <p class="exp-jp-char" aria-hidden="true">静</p>
+          <h3 class="section-heading exp-sub-heading">
+            <span class="line"><span class="word">Total Solitude</span></span>
+          </h3>
+          <div class="gold-rule"></div>
+          <p class="section-body">Our private room seats up to ten guests in absolute seclusion. Designed around a single bonsai and a hand-painted ink scroll, it offers a space where conversation can breathe and time slows to the rhythm of the meal.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── Reservation ───────────────────────────────────── -->
+    <section class="reservation" id="reservation">
+      <div class="reservation-bg">
+        <img src="img/interior-cityview.webp" alt="SORA dining room with Tokyo city view" loading="lazy" width="1920" height="1080">
+      </div>
+      <div class="reservation-overlay"></div>
+
+      <div class="reservation-content">
+        <div class="reservation-lines">
+          <div class="res-line"></div>
+          <span aria-hidden="true" class="res-kanji">空</span>
+          <div class="res-line"></div>
+        </div>
+
+        <h2 class="reservation-heading">
+          Reserve Your Evening
+        </h2>
+        <p class="reservation-sub">Omakase seatings at 18:00 &amp; 20:30, Tuesday through Sunday.<br>Advance reservation required. Maximum 18 guests per seating.</p>
+
+        <dl class="reservation-details">
+          <div class="reservation-detail">
+            <dt>Omakase</dt>
+            <dd>¥38,000 per person, inclusive</dd>
+          </div>
+          <div class="reservation-detail">
+            <dt>Duration</dt>
+            <dd>Approximately 3 hours</dd>
+          </div>
+          <div class="reservation-detail">
+            <dt>Dietary</dt>
+            <dd>Please notify us of allergies at the time of reservation</dd>
+          </div>
+          <div class="reservation-detail">
+            <dt>Cancellation</dt>
+            <dd>48 hours notice required</dd>
+          </div>
+        </dl>
+
+        <a href="mailto:reserve@sora-restaurant.com" class="reservation-btn">Book a Table</a>
+      </div>
+
+      <!-- Decorative SVG -->
+      <svg class="deco-svg deco-svg-left" aria-hidden="true">
+        <path class="deco-path" d="M0,0 Q100,150 0,300"/>
+      </svg>
+      <svg class="deco-svg deco-svg-right" aria-hidden="true">
+        <path class="deco-path" d="M200,0 Q100,150 200,300"/>
+      </svg>
+    </section>
+
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" aria-label="SORA Home">
+          <span class="nav-logo-en">SORA</span>
+          <span class="nav-logo-jp">空</span>
+        </a>
+        <p>A sanctuary of Japanese fine dining<br>perched above the Tokyo skyline.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Navigate</p>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#cuisine">Cuisine</a></li>
+          <li><a href="#chef">Chef</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Visit</p>
+        <address class="footer-address">
+          38F Toranomon Hills Tower<br>
+          1-23-3 Toranomon, Minato-ku<br>
+          Tokyo 105-0001, Japan<br><br>
+          Tue – Sun: 18:00 – 23:00<br>
+          <a href="tel:+81312345678" class="footer-phone">+81 3 1234 5678</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 SORA Restaurant. All rights reserved.</p>
+      <p class="footer-jp" aria-hidden="true">空 · 料理 · 美 · 心</p>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
