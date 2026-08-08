@@ -102,7 +102,7 @@ ul  { list-style: none; }
   font-size: 11px;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted-aa);
   margin-top: 1.5rem;
   opacity: 0;
 }
@@ -197,6 +197,9 @@ ul  { list-style: none; }
   gap: 5px;
   cursor: pointer;
   padding: 12px 8px;
+  background: transparent;
+  border: none;
+  appearance: none;
 }
 .nav-toggle span {
   display: block;
@@ -316,7 +319,7 @@ ul  { list-style: none; }
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted-aa);
 }
 .scroll-line {
   width: 1px;
@@ -331,6 +334,7 @@ ul  { list-style: none; }
 
 /* ── Section Shared ─────────────────────────────────────── */
 section { position: relative; overflow: hidden; }
+section[id] { scroll-margin-top: 90px; }
 
 .section-label {
   font-size: 11px;
@@ -456,7 +460,7 @@ section { position: relative; overflow: hidden; }
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted-aa);
 }
 
 /* ── Cuisine Horizontal Scroll ──────────────────────────── */
@@ -476,7 +480,7 @@ section { position: relative; overflow: hidden; }
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted-aa);
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -494,7 +498,36 @@ section { position: relative; overflow: hidden; }
   border-left-color: var(--gold);
 }
 
-.cuisine-pin { height: 100vh; }
+.cuisine-pin { height: 100vh; position: relative; }
+
+.cuisine-progress {
+  position: absolute;
+  right: 3rem;
+  bottom: 2.5rem;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted-aa);
+}
+.cuisine-progress-count { color: var(--gold); }
+.cuisine-progress-bar {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-dim);
+  display: block;
+}
+.cuisine-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0.1);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
 
 .cuisine-track-outer {
   display: flex;
@@ -513,12 +546,17 @@ section { position: relative; overflow: hidden; }
   overflow: hidden;
   cursor: none;
 }
+.cuisine-card:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: -3px;
+}
 .cuisine-card-img {
   position: absolute;
   inset: 0;
   transition: transform 0.8s var(--ease-out);
 }
-.cuisine-card:hover .cuisine-card-img { transform: scale(1.06); }
+.cuisine-card:hover .cuisine-card-img,
+.cuisine-card:focus-within .cuisine-card-img { transform: scale(1.06); }
 
 .cuisine-card-overlay {
   position: absolute;
@@ -534,7 +572,8 @@ section { position: relative; overflow: hidden; }
   transform: translateY(12px);
   transition: transform 0.5s var(--ease-out);
 }
-.cuisine-card:hover .cuisine-card-info { transform: translateY(0); }
+.cuisine-card:hover .cuisine-card-info,
+.cuisine-card:focus-within .cuisine-card-info { transform: translateY(0); }
 
 .cuisine-card-num {
   font-size: 11px;
@@ -557,7 +596,8 @@ section { position: relative; overflow: hidden; }
   transform: translateY(8px);
   transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
 }
-.cuisine-card:hover .cuisine-card-desc {
+.cuisine-card:hover .cuisine-card-desc,
+.cuisine-card:focus-within .cuisine-card-desc {
   opacity: 1;
   transform: translateY(0);
 }
@@ -797,7 +837,7 @@ section { position: relative; overflow: hidden; }
 .footer-brand .nav-logo { margin-bottom: 1.2rem; }
 .footer-brand p {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-aa);
   line-height: 1.8;
   max-width: 30ch;
 }
@@ -811,13 +851,13 @@ section { position: relative; overflow: hidden; }
 .footer-col ul { display: flex; flex-direction: column; gap: 0.7rem; }
 .footer-col a {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-aa);
   transition: color 0.3s;
 }
 .footer-col a:hover { color: var(--cream); }
 .footer-address {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-aa);
   line-height: 2;
   font-style: normal;
 }
@@ -830,7 +870,7 @@ section { position: relative; overflow: hidden; }
 }
 .footer-copy {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--muted-aa);
   letter-spacing: 0.08em;
 }
 .footer-jp {

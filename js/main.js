@@ -10,6 +10,7 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
 /* ── Custom Cursor ──────────────────────────────────────── */
 function initCursor() {
   const dot  = $('.cursor-dot');
@@ -62,7 +63,7 @@ function initLoader() {
   });
 
   tl
-    .to(kanji, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out', from: { scale: 0.75 } })
+    .fromTo(kanji, { scale: 0.75 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' })
     .to(sub,   { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.6')
     .to([kanji, sub], { opacity: 0, y: -20, duration: 0.6, ease: 'power2.in', stagger: 0.05 }, '+=0.8')
     .to(loader, {
@@ -233,6 +234,12 @@ function initHeadingReveal() {
 function initFadeUps() {
   if (prefersReducedMotion) return;
   $$('.section-label, .section-body, .story-stats, .chef-quote, .gold-rule, .exp-jp-char').forEach(el => {
+    /* .chef-bio's children already get a dedicated staggered reveal
+       in initChefParallax() — animating them here too creates two
+       gsap.from() tweens fighting over the same opacity/y properties,
+       which can leave the element stuck invisible depending on which
+       trigger fires. */
+    if (el.closest('.chef-bio')) return;
     gsap.from(el, {
       opacity: 0,
       y: 30,
@@ -302,7 +309,10 @@ function initHorizontalScroll() {
   const totalW     = cards.length * cardWidth + (cards.length - 1) * gap + pad * 2;
   const travel     = Math.max(0, totalW - window.innerWidth);
 
-  gsap.to(track, {
+  const progressCount = $('.cuisine-progress-count');
+  const progressFill  = $('.cuisine-progress-fill');
+
+  const scrollTween = gsap.to(track, {
     x: -travel,
     ease: 'none',
     scrollTrigger: {
@@ -312,8 +322,24 @@ function initHorizontalScroll() {
       pin:     true,
       scrub:   1,
       anticipatePin: 1,
-      invalidateOnRefresh: true
+      invalidateOnRefresh: true,
+      onUpdate(self) {
+        const idx = Math.min(cards.length, Math.round(self.progress * (cards.length - 1)) + 1);
+        if (progressCount) progressCount.textContent = String(idx).padStart(2, '0');
+        if (progressFill)  gsap.set(progressFill, { scaleX: Math.max(self.progress, 1 / cards.length) });
+      }
     }
+  });
+
+  /* Keyboard focus: sync scroll position with the card the user Tabs to */
+  cards.forEach((card, i) => {
+    card.addEventListener('focus', () => {
+      const st = scrollTween.scrollTrigger;
+      if (!st) return;
+      const targetProgress = cards.length > 1 ? i / (cards.length - 1) : 0;
+      const targetY = st.start + (st.end - st.start) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
   });
 
   /* Stagger card reveal */
@@ -358,7 +384,7 @@ function initChefParallax() {
     }
   });
 
-  gsap.from('.chef-bio > *', {
+  gsap.from('.chef-bio > *:not(.chef-crafting-inset)', {
     opacity: 0,
     y: 30,
     duration: 0.9,
@@ -488,6 +514,13 @@ window.addEventListener('DOMContentLoaded', () => {
   initReservation();
   initSvgLines();
 
-  /* Refresh ScrollTrigger after fonts load */
+  /* Refresh ScrollTrigger after fonts load, and again once every
+     lazy-loaded image has settled — late layout shifts can otherwise
+     leave a trigger's start point stranded behind the current scroll
+     position, which permanently skips its reveal (content stays
+     invisible forever). A second delayed refresh is a cheap safety
+     net for any straggling image/webfont timing. */
   document.fonts.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  setTimeout(() => ScrollTrigger.refresh(), 1500);
 });
